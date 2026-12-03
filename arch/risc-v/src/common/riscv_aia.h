@@ -52,7 +52,14 @@
 #define RISCV_IMSIC_DISABLE_EITHRESHOLD         1
 #define RISCV_IMSIC_ENABLE_EITHRESHOLD          0
 
-#define RISCV_IMSIC_IPI_ID                      1
+/* IMSIC interrupt identity used for IPIs.  It must not be one of the
+ * identities the APLIC sends for its interrupt sources, so a chip whose
+ * APLIC uses identity 1 provides its own value.
+ */
+
+#ifndef RISCV_IMSIC_IPI_ID
+#  define RISCV_IMSIC_IPI_ID                    1
+#endif
 
 /* AIA APLIC */
 

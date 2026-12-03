@@ -35,6 +35,16 @@
 
 #define QEMU_RV_IRQ_UART0  (RISCV_IRQ_MEXT + 10)
 
-#define NR_IRQS (QEMU_RV_IRQ_UART0 + 1)
+/* With IMSIC IPIs, the IPI uses the IMSIC identity after the 96 APLIC
+ * sources, which are sent as identities 1 to 96.
+ */
+
+#ifdef CONFIG_ARCH_RV_USE_IMSIC_IPI
+#  define RISCV_IMSIC_IPI_ID 97
+#  define QEMU_RV_IRQ_IPI    (RISCV_IRQ_MEXT + RISCV_IMSIC_IPI_ID)
+#  define NR_IRQS            (QEMU_RV_IRQ_IPI + 1)
+#else
+#  define NR_IRQS            (QEMU_RV_IRQ_UART0 + 1)
+#endif
 
 #endif /* __ARCH_RISCV_INCLUDE_QEMU_RV_IRQ_H */

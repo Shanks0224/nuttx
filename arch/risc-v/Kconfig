@@ -938,6 +938,17 @@ config ARCH_RV_HAVE_IMSIC
 	bool "Enable RISC-V AIA Incoming Message Controller support"
 	default n
 
+config ARCH_RV_USE_IMSIC_IPI
+	bool "Use IMSIC for inter-processor interrupts"
+	default n
+	depends on ARCH_RV_HAVE_IMSIC && SMP
+	---help---
+		Send inter-processor interrupts as MSIs to the IMSIC of the target
+		hart instead of through the CLINT/ACLINT software interrupt, for
+		platforms that have no MSWI device.  The IPI is received as an
+		external interrupt with the identity RISCV_IMSIC_IPI_ID, which the
+		chip must keep apart from the identities of its APLIC sources.
+
 endif # ARCH_RV_EXT_AIA
 
 choice
